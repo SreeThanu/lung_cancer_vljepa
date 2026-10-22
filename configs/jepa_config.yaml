@@ -111,11 +111,11 @@ preprocessing:
   min_radiologists: 2
   include_score_3: true
   save_full_volumes: true
-  full_volumes_dir: "/Volumes/thanu's T7/lung_cancer_vljepa/code/data/processed/full_volumes"
+  full_volumes_dir: "./data/processed/full_volumes"
   # xml_dir: directory to search recursively for LIDC-IDRI XML annotation files.
   # Leave as raw_dir if XMLs are embedded alongside DICOMs (standard NBIA download).
   # Set to separate annotations folder if downloaded via TCIA annotation package.
-  xml_dir: "/Volumes/thanu's T7/lung_cancer_vljepa/code/data/raw/annotations/LIDC-XML-only"
+  xml_dir: "./data/raw/annotations/LIDC-XML-only"
 # ============================================================
 # LABEL SETTINGS
 # ============================================================
