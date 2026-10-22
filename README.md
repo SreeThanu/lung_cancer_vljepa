@@ -1,414 +1,118 @@
-# CT-JEPA: Vision-Only JEPA for Lung Cancer Classification
+# LIDC-IDRI Nodule Malignancy: Leakage-Free Baseline and Pipeline Pitfalls
 
-A research-grade implementation of Joint Embedding Predictive Architecture (JEPA) adapted for 3D medical imaging, specifically for lung cancer classification on the LIDC-IDRI dataset.
+Code and evidence for the paper *"Pitfalls in LIDC-IDRI Pulmonary Nodule Malignancy Classification: A Leakage-Free Baseline and a Case Study of a Silent Image–Label Mismatch"* (Saira Banu J and Sree Thanu Bhuvanesh Ganesa Kumar, Vellore Institute of Technology).
 
-## 🎯 Project Overview
+The repository contains:
 
-This project implements a **latent prediction-based self-supervised learning approach** for 3D CT volumes. Unlike traditional masked autoencoders that reconstruct pixels, CT-JEPA predicts latent representations in an abstract feature space, enabling more efficient and semantically meaningful pretraining.
+1. **A reference result:** a 3D DenseNet-121 evaluated by 10-fold patient-grouped cross-validation on LIDC-IDRI.
+2. **A case study:** a self-supervised JEPA pipeline whose downstream evaluation silently paired labels with images from the wrong patients. The notebook outputs documenting it are kept unchanged as evidence.
 
-### Key Features
-
-- ✅ **Self-supervised pretraining** on unlabeled CT scans
-- ✅ **3D Vision Transformer** encoder with 3D patch embedding
-- ✅ **Momentum-updated target encoder** (EMA)
-- ✅ **3D block masking strategy** for volumetric data
-- ✅ **Latent prediction** (NOT pixel reconstruction)
-- ✅ **Fine-tuning** for lung cancer classification
-- ✅ **Medical imaging metrics** (Sensitivity, Specificity, ROC-AUC)
+> The repository name (`lung_cancer_vljepa`) dates from the project's original JEPA focus. The paper makes **no claim about JEPA's performance** on LIDC-IDRI; see "Case study" below.
 
 ---
 
-## 🏗️ Architecture: CT-JEPA
+## Reference result: DenseNet-121
 
-### What is JEPA?
+| Setting | Value |
+|---|---|
+| Labelling protocol | ≥ 3 readers; benign if mean score ≤ 2.5, malignant if ≥ 3.5; 2.5 < mean < 3.5 excluded |
+| Task | Nodule-level binary classification |
+| Data | 807 nodules from 506 patients (422 benign, 385 malignant) |
+| Input | 32³ crop at 1 mm isotropic spacing (random crop from 40³ in training, centre crop in validation) |
+| Model | MONAI DenseNet-121 (3D), stem replaced by a 3³ stride-1 convolution with no max-pool; 11.2 M parameters |
+| Evaluation | 10-fold `GroupKFold` on patient ID, with an assertion that train and validation patients are disjoint in every fold; threshold fixed at 0.5; 8-flip test-time augmentation |
 
-**Joint Embedding Predictive Architecture (JEPA)** is a self-supervised learning paradigm that learns representations by predicting the latent embeddings of masked regions rather than reconstructing pixels.
+| Metric | Mean ± SD over folds | Pooled out-of-fold |
+|---|---|---|
+| ROC-AUC | 0.9785 ± 0.0078 | 0.9724 |
+| Accuracy | 0.9145 ± 0.0189 | 0.9145 |
+| Sensitivity | 0.9057 ± 0.0516 | 0.9013 |
+| Specificity | 0.9310 ± 0.0412 | 0.9265 |
+| MCC | 0.8269 ± 0.0375 | 0.8286 |
 
-### Why JEPA for Medical Imaging?
+Per-fold results: [`experiments/densenet_cv_summary.txt`](experiments/densenet_cv_summary.txt). Full training log: [`notebooks/07_densenet_cv.ipynb`](notebooks/07_densenet_cv.ipynb). Label file: [`data/processed/labels_v2.csv`](data/processed/labels_v2.csv).
 
-1. **Efficiency**: Avoids expensive pixel-level reconstruction
-2. **Semantic Focus**: Learns high-level features rather than low-level textures
-3. **Data Efficiency**: Works well with limited labeled data
-4. **Transferability**: Pretrained representations transfer well to downstream tasks
-
-### Architecture Diagram
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    Input CT Volume [96³]                         │
-└───────────────────────┬─────────────────────────────────────────┘
-                        │
-          ┌─────────────┴──────────────┐
-          │                            │
-          ▼                            ▼
-  ┌───────────────┐            ┌───────────────┐
-  │   3D Block    │            │  Target       │
-  │   Masking     │            │  Encoder      │
-  │  (40% mask)   │            │  (EMA, no_grad)│
-  └───────┬───────┘            └───────┬───────┘
-          │                            │
-          ▼                            ▼
-  ┌───────────────┐            ┌───────────────┐
-  │  Context      │            │ Target Latents│
-  │  Encoder      │            │ [full volume] │
-  │  (Student)    │            └───────────────┘
-  │ [visible only]│                    │
-  └───────┬───────┘                    │
-          │                            │
-          ▼                            │
-  ┌───────────────┐                    │
-  │  Predictor    │                    │
-  │  Network      │                    │
-  └───────┬───────┘                    │
-          │                            │
-          ▼                            ▼
-  ┌─────────────────────────────────────┐
-  │       Loss (MSE / Cosine)           │
-  │   Predicted ↔ Target Latents        │
-  └─────────────────────────────────────┘
-           │
-           ▼
-    Backprop (Student + Predictor)
-           │
-           ▼
-    EMA Update (Teacher)
-```
-
-### Key Components
-
-1. **Context Encoder (Student)**
-   - 3D Vision Transformer (ViT-3D)
-   - Processes only visible patches
-   - Trainable via backpropagation
-
-2. **Target Encoder (Teacher)**
-   - EMA copy of context encoder
-   - Processes full volume
-   - Updated via momentum (no gradients)
-
-3. **Predictor**
-   - Lightweight transformer
-   - Maps context latents → target latents
-   - Includes learnable mask tokens
-
-4. **3D Block Masking**
-   - Random contiguous cuboid masks
-   - 30-50% masking ratio
-   - Preserves spatial coherence
+Within each fold, the checkpoint with the best validation AUC is reported, so per-fold numbers carry an optimistic model-selection bias (see the paper's Limitations).
 
 ---
 
-## 📊 Dataset: LIDC-IDRI
+## Case study: the JEPA evaluation (evidence only)
 
-### Dataset Structure
+A 3D ViT encoder (6 layers, d = 384, 12.3 M parameters) was pre-trained with JEPA on 12,750 unlabelled 96³ nodule patches ([`notebooks/03_pretrain_jepa.ipynb`](notebooks/03_pretrain_jepa.ipynb)); pre-training converged normally. The downstream evaluation in [`notebooks/04_linear_probe.ipynb`](notebooks/04_linear_probe.ipynb) is **invalid**:
 
-```
-LIDC-IDRI/
-├── LIDC-IDRI-0001/
-│   ├── <study_uid>/
-│   │   └── <series_uid>/
-│   │       ├── slice_001.dcm
-│   │       ├── slice_002.dcm
-│   │       └── ...
-│   └── annotations.xml
-├── LIDC-IDRI-0002/
-└── ...
-```
+- Patient IDs were derived from the folder names of the XML annotation package, which do not correspond to patients. 541 CT series were mapped to only **5 "patients"**; the cell output of the train/validation split reports 4 training patients and 1 validation patient.
+- Patches were loaded by that patient ID, so every label was paired with images from an unrelated scan.
+- The result (accuracy 0.929, balanced accuracy 0.500, MCC 0.000, ROC-AUC 0.484) therefore carries **no information about JEPA**.
 
-### Key Characteristics
-
-- **Format**: DICOM CT scans
-- **Annotations**: XML files with radiologist markings
-- **Nodule Info**: Malignancy scores (1-5), size, spiculation
-- **Multiple Readers**: Up to 4 radiologists per scan
-- **Total Patients**: 1,018 patients
-
-### Label Generation
-
-1. Extract nodule annotations from XML
-2. Compute consensus malignancy score
-3. Binary classification: malignancy ≥ 4 → cancer (1), else benign (0)
-4. Patient-level split: 70% train, 15% val, 15% test
+These notebook outputs are deliberately left unchanged because the paper cites them. Do not reuse `04_linear_probe.ipynb` for evaluation. The DenseNet pipeline takes patient IDs from the DICOM headers and is not affected.
 
 ---
 
-## 🚀 Getting Started
+## Repository layout
 
-### Installation
+```
+configs/
+  densenet_config.yaml     # DenseNet-121 CV configuration (reference result)
+  jepa_config.yaml         # JEPA configuration (case study)
+data/processed/
+  labels_v2.csv            # 807 nodules, labels for the reference result
+experiments/
+  densenet_cv_summary.txt  # per-fold and pooled metrics
+  densenet_cv_results.png
+notebooks/
+  01–02                    # data exploration and preprocessing
+  03_pretrain_jepa.ipynb   # JEPA pre-training (case study)
+  04_linear_probe.ipynb    # INVALID evaluation; kept as case-study evidence
+  05_densenet_training.ipynb  # single-fold sanity check
+  07_densenet_cv.ipynb     # 10-fold CV (reference result)
+scripts/
+  phase1_fix_xml.py        # de-duplicate XML annotation files by SeriesInstanceUid
+  phase2_labels_v2.py      # build labels_v2.csv (≥ 3 readers, ambiguous band removed)
+  prepare_transfer.py      # centre-crop 96³ patches to 40³
+src/
+  preprocessing/preprocess.py   # DICOM → resampled, HU-clipped volumes; nodule patches
+  models/densenet_3d.py         # modified-stem DenseNet-121
+  training/cross_validation.py  # patient-grouped 10-fold CV
+```
+
+---
+
+## Reproducing the reference result
+
+**Data.** Download LIDC-IDRI (CT images and XML annotations) from [The Cancer Imaging Archive](https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX). Point the code at your data directory with:
 
 ```bash
-# Clone repository
-git clone <repo_url>
-cd lung_cancer_vl_jepa_lidc
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
+export LUNG_DATA_DIR=/path/to/data   # contains raw/ and processed/
 ```
 
-### Data Preparation
-
-1. **Download LIDC-IDRI**
-   - Register at [TCIA](https://wiki.cancerimagingarchive.net/display/Public/LIDC-IDRI)
-   - Download dataset
-   - Extract to `data/raw/LIDC-IDRI/`
-
-2. **Run Preprocessing**
-   ```bash
-   # Option 1: Using notebook
-   jupyter notebook notebooks/02_data_preprocessing.ipynb
-   
-   # Option 2: Using script
-   python src/preprocessing/preprocess.py
-   ```
-
----
-
-## 📓 Notebook Execution Order
-
-### 1. Data Exploration (`01_data_exploration.ipynb`)
-
-- Visualize CT slices
-- Analyze HU distribution
-- Parse XML annotations
-- Examine malignancy distribution
-
-### 2. Data Preprocessing (`02_data_preprocessing.ipynb`)
-
-- DICOM → HU conversion
-- Lung window clipping [-1000, 400]
-- Normalize to [0, 1]
-- Resample to 1mm isotropic
-- Save as .npy files
-
-### 3. Model Training (`03_model_training.ipynb`)
-
-- Initialize CT-JEPA model
-- Visualize masking strategy
-- Pretrain on unlabeled CT volumes
-- Save checkpoints
-
-### 4. Model Evaluation (`04_model_evaluation.ipynb`)
-
-- Load pretrained encoder
-- Fine-tune on labeled data
-- Compute metrics (Accuracy, ROC-AUC, Sensitivity, Specificity)
-- Plot ROC curve and confusion matrix
-
----
-
-## 🏋️ Training
-
-### Self-Supervised Pretraining
+**Environment.** The reported runs used torch 2.5.1+cu121 with MONAI 1.6.0 on an NVIDIA RTX A4000 (see the comments in [`requirements-lab.txt`](requirements-lab.txt) for how to reproduce that pairing exactly):
 
 ```bash
-python src/training/train_jepa.py
+pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+grep -v '^monai' requirements-lab.txt > /tmp/req-no-monai.txt
+pip install -r /tmp/req-no-monai.txt
+pip install monai==1.6.0 --no-deps   # last, so pip does not upgrade torch
 ```
 
-**Configuration** (`configs/jepa_config.yaml`):
-- Epochs: 200
-- Batch size: 4 (adjust based on GPU memory)
-- Learning rate: 1e-4
-- Optimizer: AdamW
-- Mixed precision: Enabled
-- Masking ratio: 40%
+**Steps.**
 
-### Supervised Fine-tuning
+1. Preprocess the scans and extract 96³ nodule patches: `src/preprocessing/preprocess.py` (or `notebooks/02_data_preprocessing.ipynb`).
+2. Build the labels: `python scripts/phase2_labels_v2.py`.
+3. Crop the patches to 40³: `python scripts/prepare_transfer.py`.
+4. Run the 10-fold CV: `notebooks/07_densenet_cv.ipynb`.
 
-```bash
-python src/evaluation/evaluate.py
-```
-
-**Configuration**:
-- Epochs: 50
-- Learning rate: 5e-4
-- Freeze encoder: False (full fine-tuning)
-- Class weighting: Enabled (for imbalance)
+**Fold assignments are not portable.** Regenerating `GroupKFold` folds on a different machine reproduced the fold sizes but placed different patients in each fold (documented in the paper). To compare models on identical folds, save the fold assignments to a file once and reuse that file.
 
 ---
 
-## 📈 Expected Results
+## Citation
 
-### Pretraining Loss
+If you use this code or the checklist, please cite the paper (citation to be added on publication) and the LIDC-IDRI dataset:
 
-- Should decrease steadily over epochs
-- Typical final loss: 0.01-0.05 (depends on loss function)
+- S. G. Armato III *et al.*, "The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI): A completed reference database of lung nodules on CT scans," *Medical Physics*, 38(2):915–931, 2011.
+- Data from LIDC-IDRI, The Cancer Imaging Archive, doi:10.7937/K9/TCIA.2015.LO9QL9SX.
+- K. Clark *et al.*, "The Cancer Imaging Archive (TCIA): Maintaining and Operating a Public Information Repository," *Journal of Digital Imaging*, 26(6):1045–1057, 2013.
 
-### Classification Metrics
+## Disclaimer
 
-Target performance (with sufficient data):
-- **Accuracy**: 80-90%
-- **ROC-AUC**: 0.85-0.95
-- **Sensitivity**: 85-95% (critical for cancer detection)
-- **Specificity**: 70-85%
-
----
-
-## 🔬 Technical Details
-
-### Preprocessing Pipeline
-
-```python
-CT Scan (DICOM)
-    ↓
-Convert to HU (slope * pixel + intercept)
-    ↓
-Clip to lung window [-1000, 400]
-    ↓
-Min-max normalize to [0, 1]
-    ↓
-Resample to isotropic 1mm spacing
-    ↓
-Extract 96×96×96 patches
-    ↓
-Save as .npy tensors
-```
-
-### Training Strategy
-
-**Phase 1: Self-Supervised Pretraining**
-- Input: Unlabeled CT volumes
-- Loss: Latent prediction (MSE/Cosine)
-- Updates: Context encoder + Predictor
-- EMA: Target encoder (momentum 0.996 → 1.0)
-
-**Phase 2: Supervised Fine-tuning**
-- Input: Labeled CT volumes with cancer labels
-- Loss: Cross-entropy (with focal loss option)
-- Updates: Encoder + Classifier
-- Techniques: Layer-wise LR decay, class balancing
-
----
-
-## 📂 Project Structure
-
-```
-lung_cancer_vl_jepa_lidc/
-│
-├── configs/
-│   └── jepa_config.yaml          # Configuration file
-│
-├── data/
-│   ├── raw/LIDC-IDRI/           # Raw DICOM data
-│   └── processed/               # Preprocessed volumes
-│
-├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_data_preprocessing.ipynb
-│   ├── 03_model_training.ipynb
-│   └── 04_model_evaluation.ipynb
-│
-├── src/
-│   ├── data_exploration/
-│   │   └── exploration.py       # Data loading and visualization
-│   ├── preprocessing/
-│   │   └── preprocess.py        # CT preprocessing pipeline
-│   ├── models/
-│   │   ├── encoder_3d.py        # 3D ViT encoder
-│   │   ├── momentum_encoder.py  # EMA target encoder
-│   │   ├── jepa_predictor.py    # Predictor network
-│   │   ├── masking.py           # 3D block masking
-│   │   └── classification_head.py
-│   ├── training/
-│   │   └── train_jepa.py        # JEPA pretraining
-│   ├── evaluation/
-│   │   └── evaluate.py          # Classification evaluation
-│   └── utils/
-│       ├── config.py
-│       ├── dataloader.py
-│       ├── losses.py
-│       ├── metrics.py
-│       └── visualization.py
-│
-├── requirements.txt
-└── README.md
-```
-
----
-
-## 🎓 Why This Approach Works
-
-### Advantages of JEPA over Pixel Reconstruction
-
-1. **Computational Efficiency**
-   - No need to decode high-res 3D volumes
-   - Predictor is lightweight compared to decoder
-
-2. **Semantic Learning**
-   - Forces model to understand abstract patterns
-   - Ignores low-level noise and artifacts
-
-3. **Better Representations**
-   - Latent space predictions are more task-relevant
-   - Transfers better to downstream classification
-
-4. **Medical Imaging Benefits**
-   - Less sensitive to scanner variations
-   - Focuses on anatomical structures, not pixel intensities
-
----
-
-## 🔮 Future Improvements
-
-1. **Architecture Enhancements**
-   - Experiment with Swin Transformer for efficiency
-   - Multi-scale processing
-   - Attention visualization
-
-2. **Training Strategies**
-   - Multi-task learning (size + malignancy)
-   - Curriculum learning (easy → hard samples)
-   - Contrastive loss variants
-
-3. **Data Augmentation**
-   - Advanced 3D augmentations (elastic deformation)
-   - Mixup for medical imaging
-   - Synthetic nodule injection
-
-4. **Clinical Deployment**
-   - Model compression (quantization, pruning)
-   - Uncertainty estimation
-   - Explainability (GradCAM for 3D)
-
----
-
-## 📚 References
-
-1. **JEPA**: LeCun, Y. "A Path Towards Autonomous Machine Intelligence" (2022)
-2. **I-JEPA**: Assran et al. "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture" (2023)
-3. **LIDC-IDRI**: Armato III et al. "The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI)" (2011)
-4. **Vision Transformers**: Dosovitskiy et al. "An Image is Worth 16x16 Words" (2021)
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-1. Fork the repository
-2. Create a feature branch
-3. Submit a pull request
-
----
-
-## 📄 License
-
-This project is for research purposes. Please cite appropriately if used in publications.
-
----
-
-## ⚠️ Disclaimer
-
-This is a research prototype and should NOT be used for clinical diagnosis without proper validation and regulatory approval.
-
----
-
-## 📧 Contact
-
-For questions or collaborations, please open an issue on GitHub.
-
----
-
-**Happy Research! 🚀**
+Research code only. Not for clinical use.
