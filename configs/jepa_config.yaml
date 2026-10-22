@@ -13,8 +13,8 @@ project:
 # DATA SETTINGS
 # ============================================================
 data:
-  raw_dir: "/Volumes/thanu's T7/lung_cancer_vljepa/code/data/raw/LIDC-IDRI"
-  processed_dir: "/Volumes/thanu's T7/lung_cancer_vljepa/code/data/processed"
+  raw_dir: "./data/raw/LIDC-IDRI"
+  processed_dir: "./data/processed"
   metadata_file: "./data/raw/metadata/annotations.csv"
   input_shape: [1, 96, 96, 96]
   spacing: [1.0, 1.0, 1.0]
