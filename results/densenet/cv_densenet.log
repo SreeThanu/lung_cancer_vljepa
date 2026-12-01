@@ -1,0 +1,1003 @@
+/home/baskar_19614/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+Config: /home/baskar_19614/lung_cancer_vljepa/configs/densenet_config.yaml
+/home/baskar_19614/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+[device] CPU selected — no GPU available
+Folds loaded from /home/baskar_19614/lung_cancer_vljepa/data/processed/folds_v2_stratified.csv (10 folds)
+Run info: {'gpu': 'cpu', 'torch': '2.14.1+cu130', 'python': '3.10.12', 'batch_size': None}
+
+============================================================
+FOLD 1/10
+============================================================
+  train: 727 nodules / 453 patients
+  val  : 80 nodules  / 53 patients  (malignant 38 / benign 42)
+  Preloading 727 patches to RAM... done (177.5 MB)
+  Preloading 80 patches to RAM... done (19.5 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+/home/baskar_19614/.local/lib/python3.10/site-packages/torch/utils/data/dataloader.py:1102: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+  epoch 001/200  loss=0.6205  val_auc=0.2644
+/home/baskar_19614/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+Config: /home/baskar_19614/lung_cancer_vljepa/configs/densenet_config.yaml
+[device] CUDA selected — NVIDIA RTX A4000 (15.6 GB VRAM)
+Folds loaded from /home/baskar_19614/lung_cancer_vljepa/data/processed/folds_v2_stratified.csv (10 folds)
+Run info: {'gpu': 'NVIDIA RTX A4000', 'torch': '2.14.1+cu130', 'python': '3.10.12', 'batch_size': None}
+
+============================================================
+FOLD 1/10
+============================================================
+  train: 727 nodules / 453 patients
+  val  : 80 nodules  / 53 patients  (malignant 38 / benign 42)
+  Preloading 727 patches to RAM... done (177.5 MB)
+  Preloading 80 patches to RAM... done (19.5 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.6221  val_auc=0.5689
+  epoch 002/200  loss=0.5345  val_auc=0.7180
+  epoch 003/200  loss=0.4997  val_auc=0.8972
+  epoch 004/200  loss=0.4714  val_auc=0.9217
+  epoch 005/200  loss=0.5047  val_auc=0.7231
+  epoch 006/200  loss=0.4625  val_auc=0.9104
+  epoch 007/200  loss=0.4253  val_auc=0.9449
+  epoch 008/200  loss=0.3526  val_auc=0.9568
+  epoch 009/200  loss=0.3607  val_auc=0.9236
+  epoch 010/200  loss=0.3865  val_auc=0.8640
+  epoch 011/200  loss=0.4156  val_auc=0.6134
+  epoch 012/200  loss=0.4479  val_auc=0.9398
+  epoch 013/200  loss=0.3851  val_auc=0.9455
+  epoch 014/200  loss=0.4118  val_auc=0.8947
+  epoch 015/200  loss=0.3820  val_auc=0.9737
+  epoch 016/200  loss=0.3434  val_auc=0.9743
+  epoch 017/200  loss=0.3717  val_auc=0.9687
+  epoch 018/200  loss=0.3742  val_auc=0.9442
+  epoch 019/200  loss=0.3227  val_auc=0.9549
+  epoch 020/200  loss=0.3078  val_auc=0.9035
+  epoch 021/200  loss=0.3787  val_auc=0.9624
+  epoch 022/200  loss=0.3330  val_auc=0.9286
+  epoch 023/200  loss=0.3017  val_auc=0.9586
+  epoch 024/200  loss=0.2910  val_auc=0.9762
+  epoch 025/200  loss=0.3427  val_auc=0.9593
+  epoch 026/200  loss=0.3850  val_auc=0.8076
+  epoch 027/200  loss=0.3720  val_auc=0.9348
+  epoch 028/200  loss=0.3039  val_auc=0.9593
+  epoch 029/200  loss=0.3113  val_auc=0.8703
+  epoch 030/200  loss=0.3694  val_auc=0.9449
+  epoch 031/200  loss=0.3479  val_auc=0.9649
+  epoch 032/200  loss=0.3396  val_auc=0.9693
+  epoch 033/200  loss=0.3449  val_auc=0.9624
+  epoch 034/200  loss=0.3214  val_auc=0.9630
+  epoch 035/200  loss=0.2975  val_auc=0.9261
+  epoch 036/200  loss=0.3087  val_auc=0.9762
+  epoch 037/200  loss=0.2962  val_auc=0.9768
+  epoch 038/200  loss=0.2559  val_auc=0.9461
+  epoch 039/200  loss=0.2304  val_auc=0.9630
+  epoch 040/200  loss=0.2740  val_auc=0.9825
+  epoch 041/200  loss=0.2523  val_auc=0.9712
+  epoch 042/200  loss=0.2588  val_auc=0.9762
+  epoch 043/200  loss=0.2314  val_auc=0.9743
+  epoch 044/200  loss=0.2111  val_auc=0.9799
+  epoch 045/200  loss=0.2589  val_auc=0.9511
+  epoch 046/200  loss=0.2241  val_auc=0.9799
+  epoch 047/200  loss=0.2733  val_auc=0.9793
+  epoch 048/200  loss=0.1982  val_auc=0.9793
+  epoch 049/200  loss=0.2617  val_auc=0.9749
+  epoch 050/200  loss=0.2480  val_auc=0.9781
+  epoch 051/200  loss=0.2509  val_auc=0.9906
+  epoch 052/200  loss=0.2422  val_auc=0.9699
+  epoch 053/200  loss=0.2445  val_auc=0.9674
+  epoch 054/200  loss=0.2330  val_auc=0.9856
+  epoch 055/200  loss=0.2076  val_auc=0.9875
+  epoch 056/200  loss=0.2596  val_auc=0.9499
+  epoch 057/200  loss=0.2370  val_auc=0.9793
+  epoch 058/200  loss=0.2563  val_auc=0.9680
+  epoch 059/200  loss=0.2133  val_auc=0.9756
+  epoch 060/200  loss=0.2384  val_auc=0.9818
+  epoch 061/200  loss=0.2327  val_auc=0.9317
+  epoch 062/200  loss=0.1841  val_auc=0.9756
+  epoch 063/200  loss=0.2501  val_auc=0.9718
+  epoch 064/200  loss=0.2257  val_auc=0.9812
+  epoch 065/200  loss=0.2242  val_auc=0.9793
+  epoch 066/200  loss=0.2089  val_auc=0.9862
+  epoch 067/200  loss=0.1931  val_auc=0.9756
+  epoch 068/200  loss=0.1788  val_auc=0.9731
+  epoch 069/200  loss=0.1488  val_auc=0.9868
+  epoch 070/200  loss=0.1675  val_auc=0.9862
+  epoch 071/200  loss=0.1576  val_auc=0.9906
+  epoch 072/200  loss=0.2004  val_auc=0.9887
+  epoch 073/200  loss=0.1745  val_auc=0.9919
+  epoch 074/200  loss=0.1771  val_auc=0.9912
+  epoch 075/200  loss=0.1555  val_auc=0.9825
+  epoch 076/200  loss=0.2059  val_auc=0.9793
+  epoch 077/200  loss=0.1418  val_auc=0.9900
+  epoch 078/200  loss=0.1912  val_auc=0.9893
+  epoch 079/200  loss=0.1516  val_auc=0.9718
+  epoch 080/200  loss=0.1775  val_auc=0.9774
+  epoch 081/200  loss=0.1875  val_auc=0.9862
+  epoch 082/200  loss=0.1639  val_auc=0.9731
+  epoch 083/200  loss=0.1362  val_auc=0.9856
+  epoch 084/200  loss=0.1287  val_auc=0.9887
+  epoch 085/200  loss=0.1453  val_auc=0.9612
+  epoch 086/200  loss=0.2097  val_auc=0.9799
+  epoch 087/200  loss=0.1526  val_auc=0.9856
+  epoch 088/200  loss=0.1486  val_auc=0.9856
+  epoch 089/200  loss=0.1171  val_auc=0.9843
+  epoch 090/200  loss=0.1150  val_auc=0.9862
+  epoch 091/200  loss=0.1075  val_auc=0.9787
+  epoch 092/200  loss=0.1209  val_auc=0.9718
+  epoch 093/200  loss=0.1751  val_auc=0.9825
+  epoch 094/200  loss=0.1460  val_auc=0.9837
+  epoch 095/200  loss=0.1674  val_auc=0.9818
+  epoch 096/200  loss=0.1704  val_auc=0.9806
+  epoch 097/200  loss=0.1333  val_auc=0.9831
+  epoch 098/200  loss=0.1223  val_auc=0.9875
+  Early stop at epoch 98 (best AUC=0.9919)
+  [fold 1] AUC=0.9900  acc=0.9500  sens=0.9737  spec=0.9286  f1=0.9487  mcc=0.9011  time=28.7 min over 98 epochs
+
+============================================================
+FOLD 2/10
+============================================================
+  train: 723 nodules / 459 patients
+  val  : 84 nodules  / 47 patients  (malignant 41 / benign 43)
+  Preloading 723 patches to RAM... done (176.5 MB)
+  Preloading 84 patches to RAM... done (20.5 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.6054  val_auc=0.5337
+  epoch 002/200  loss=0.5172  val_auc=0.4589
+  epoch 003/200  loss=0.4671  val_auc=0.8332
+  epoch 004/200  loss=0.4664  val_auc=0.8304
+  epoch 005/200  loss=0.4177  val_auc=0.8792
+  epoch 006/200  loss=0.3784  val_auc=0.9325
+  epoch 007/200  loss=0.3670  val_auc=0.7436
+  epoch 008/200  loss=0.3274  val_auc=0.8298
+  epoch 009/200  loss=0.3855  val_auc=0.9308
+  epoch 010/200  loss=0.3520  val_auc=0.9393
+  epoch 011/200  loss=0.3547  val_auc=0.9404
+  epoch 012/200  loss=0.3312  val_auc=0.9410
+  epoch 013/200  loss=0.3281  val_auc=0.6716
+  epoch 014/200  loss=0.3033  val_auc=0.9450
+  epoch 015/200  loss=0.3179  val_auc=0.9580
+  epoch 016/200  loss=0.3248  val_auc=0.9535
+  epoch 017/200  loss=0.2979  val_auc=0.9325
+  epoch 018/200  loss=0.2975  val_auc=0.9359
+  epoch 019/200  loss=0.3431  val_auc=0.9444
+  epoch 020/200  loss=0.3137  val_auc=0.9416
+  epoch 021/200  loss=0.3152  val_auc=0.9212
+  epoch 022/200  loss=0.3013  val_auc=0.9393
+  epoch 023/200  loss=0.2776  val_auc=0.9455
+  epoch 024/200  loss=0.2993  val_auc=0.7578
+  epoch 025/200  loss=0.2898  val_auc=0.9546
+  epoch 026/200  loss=0.2820  val_auc=0.9665
+  epoch 027/200  loss=0.2644  val_auc=0.9614
+  epoch 028/200  loss=0.2507  val_auc=0.9404
+  epoch 029/200  loss=0.3104  val_auc=0.9376
+  epoch 030/200  loss=0.2721  val_auc=0.9626
+  epoch 031/200  loss=0.2403  val_auc=0.9529
+  epoch 032/200  loss=0.2544  val_auc=0.9200
+  epoch 033/200  loss=0.2573  val_auc=0.9490
+  epoch 034/200  loss=0.2540  val_auc=0.9711
+  epoch 035/200  loss=0.2675  val_auc=0.9705
+  epoch 036/200  loss=0.2071  val_auc=0.9427
+  epoch 037/200  loss=0.2217  val_auc=0.9807
+  epoch 038/200  loss=0.1937  val_auc=0.9501
+  epoch 039/200  loss=0.2133  val_auc=0.9733
+  epoch 040/200  loss=0.1787  val_auc=0.9688
+  epoch 041/200  loss=0.2103  val_auc=0.9694
+  epoch 042/200  loss=0.1910  val_auc=0.9609
+  epoch 043/200  loss=0.1983  val_auc=0.9563
+  epoch 044/200  loss=0.1817  val_auc=0.9518
+  epoch 045/200  loss=0.2136  val_auc=0.9586
+  epoch 046/200  loss=0.1751  val_auc=0.9455
+  epoch 047/200  loss=0.1778  val_auc=0.9541
+  epoch 048/200  loss=0.1375  val_auc=0.9660
+  epoch 049/200  loss=0.1941  val_auc=0.9722
+  epoch 050/200  loss=0.1753  val_auc=0.9728
+  epoch 051/200  loss=0.1624  val_auc=0.9762
+  epoch 052/200  loss=0.1745  val_auc=0.9688
+  epoch 053/200  loss=0.1641  val_auc=0.9750
+  epoch 054/200  loss=0.1592  val_auc=0.9705
+  epoch 055/200  loss=0.1706  val_auc=0.9637
+  epoch 056/200  loss=0.1478  val_auc=0.9603
+  epoch 057/200  loss=0.1740  val_auc=0.9467
+  epoch 058/200  loss=0.1631  val_auc=0.9836
+  epoch 059/200  loss=0.1741  val_auc=0.9733
+  epoch 060/200  loss=0.1619  val_auc=0.9756
+  epoch 061/200  loss=0.1603  val_auc=0.9631
+  epoch 062/200  loss=0.1574  val_auc=0.9370
+  epoch 063/200  loss=0.1664  val_auc=0.9592
+  epoch 064/200  loss=0.1452  val_auc=0.9699
+  epoch 065/200  loss=0.1598  val_auc=0.9711
+  epoch 066/200  loss=0.1526  val_auc=0.9733
+  epoch 067/200  loss=0.1099  val_auc=0.9750
+  epoch 068/200  loss=0.0883  val_auc=0.9586
+  epoch 069/200  loss=0.1042  val_auc=0.9784
+  epoch 070/200  loss=0.0825  val_auc=0.9648
+  epoch 071/200  loss=0.0808  val_auc=0.9637
+  epoch 072/200  loss=0.0805  val_auc=0.9416
+  epoch 073/200  loss=0.1000  val_auc=0.9694
+  epoch 074/200  loss=0.0673  val_auc=0.9733
+  epoch 075/200  loss=0.1014  val_auc=0.9694
+  epoch 076/200  loss=0.0872  val_auc=0.9353
+  epoch 077/200  loss=0.0688  val_auc=0.9507
+  epoch 078/200  loss=0.0603  val_auc=0.9399
+  epoch 079/200  loss=0.1004  val_auc=0.9421
+  epoch 080/200  loss=0.0728  val_auc=0.9472
+  epoch 081/200  loss=0.0949  val_auc=0.9654
+  epoch 082/200  loss=0.0627  val_auc=0.9450
+  epoch 083/200  loss=0.0729  val_auc=0.9592
+  Early stop at epoch 83 (best AUC=0.9836)
+  [fold 2] AUC=0.9841  acc=0.9286  sens=0.9024  spec=0.9535  f1=0.9250  mcc=0.8579  time=24.2 min over 83 epochs
+
+============================================================
+FOLD 3/10
+============================================================
+  train: 727 nodules / 455 patients
+  val  : 80 nodules  / 51 patients  (malignant 38 / benign 42)
+  Preloading 727 patches to RAM... done (177.5 MB)
+  Preloading 80 patches to RAM... done (19.5 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.6580  val_auc=0.3346
+  epoch 002/200  loss=0.5440  val_auc=0.5877
+  epoch 003/200  loss=0.5026  val_auc=0.7957
+  epoch 004/200  loss=0.4808  val_auc=0.8484
+  epoch 005/200  loss=0.4660  val_auc=0.7888
+  epoch 006/200  loss=0.4373  val_auc=0.8697
+  epoch 007/200  loss=0.4100  val_auc=0.8233
+  epoch 008/200  loss=0.3884  val_auc=0.8521
+  epoch 009/200  loss=0.3894  val_auc=0.9273
+  epoch 010/200  loss=0.3409  val_auc=0.9104
+  epoch 011/200  loss=0.3728  val_auc=0.9073
+  epoch 012/200  loss=0.3911  val_auc=0.8377
+  epoch 013/200  loss=0.4014  val_auc=0.9305
+  epoch 014/200  loss=0.3989  val_auc=0.8947
+  epoch 015/200  loss=0.3414  val_auc=0.8571
+  epoch 016/200  loss=0.3441  val_auc=0.9273
+  epoch 017/200  loss=0.3542  val_auc=0.9405
+  epoch 018/200  loss=0.3137  val_auc=0.9236
+  epoch 019/200  loss=0.3302  val_auc=0.9198
+  epoch 020/200  loss=0.3061  val_auc=0.8703
+  epoch 021/200  loss=0.2731  val_auc=0.9079
+  epoch 022/200  loss=0.2976  val_auc=0.8847
+  epoch 023/200  loss=0.3301  val_auc=0.9348
+  epoch 024/200  loss=0.3402  val_auc=0.8891
+  epoch 025/200  loss=0.3255  val_auc=0.9305
+  epoch 026/200  loss=0.2977  val_auc=0.9311
+  epoch 027/200  loss=0.3725  val_auc=0.5520
+  epoch 028/200  loss=0.3775  val_auc=0.8997
+  epoch 029/200  loss=0.3198  val_auc=0.9298
+  epoch 030/200  loss=0.3440  val_auc=0.6504
+  epoch 031/200  loss=0.3692  val_auc=0.9455
+  epoch 032/200  loss=0.3135  val_auc=0.9223
+  epoch 033/200  loss=0.3121  val_auc=0.9286
+  epoch 034/200  loss=0.3500  val_auc=0.9211
+  epoch 035/200  loss=0.3123  val_auc=0.9179
+  epoch 036/200  loss=0.2842  val_auc=0.9192
+  epoch 037/200  loss=0.2522  val_auc=0.9211
+  epoch 038/200  loss=0.2386  val_auc=0.9261
+  epoch 039/200  loss=0.2550  val_auc=0.9248
+  epoch 040/200  loss=0.2051  val_auc=0.9392
+  epoch 041/200  loss=0.2677  val_auc=0.9436
+  epoch 042/200  loss=0.2200  val_auc=0.9342
+  epoch 043/200  loss=0.2294  val_auc=0.9305
+  epoch 044/200  loss=0.2133  val_auc=0.9204
+  epoch 045/200  loss=0.2064  val_auc=0.9305
+  epoch 046/200  loss=0.2401  val_auc=0.9185
+  epoch 047/200  loss=0.2082  val_auc=0.9461
+  epoch 048/200  loss=0.2475  val_auc=0.9348
+  epoch 049/200  loss=0.1873  val_auc=0.9305
+  epoch 050/200  loss=0.2179  val_auc=0.9361
+  epoch 051/200  loss=0.1995  val_auc=0.9342
+  epoch 052/200  loss=0.2134  val_auc=0.9054
+  epoch 053/200  loss=0.2120  val_auc=0.9492
+  epoch 054/200  loss=0.2364  val_auc=0.9461
+  epoch 055/200  loss=0.2068  val_auc=0.9330
+  epoch 056/200  loss=0.1999  val_auc=0.9505
+  epoch 057/200  loss=0.2416  val_auc=0.9449
+  epoch 058/200  loss=0.2018  val_auc=0.9373
+  epoch 059/200  loss=0.1719  val_auc=0.9505
+  epoch 060/200  loss=0.1568  val_auc=0.9286
+  epoch 061/200  loss=0.1530  val_auc=0.9236
+  epoch 062/200  loss=0.1866  val_auc=0.9367
+  epoch 063/200  loss=0.1688  val_auc=0.9380
+  epoch 064/200  loss=0.2399  val_auc=0.9417
+  epoch 065/200  loss=0.1896  val_auc=0.9242
+  epoch 066/200  loss=0.1682  val_auc=0.9436
+  epoch 067/200  loss=0.1756  val_auc=0.9455
+  epoch 068/200  loss=0.1228  val_auc=0.9367
+  epoch 069/200  loss=0.1605  val_auc=0.9524
+  epoch 070/200  loss=0.1461  val_auc=0.9455
+  epoch 071/200  loss=0.1263  val_auc=0.9505
+  epoch 072/200  loss=0.1193  val_auc=0.9449
+  epoch 073/200  loss=0.1578  val_auc=0.9411
+  epoch 074/200  loss=0.1074  val_auc=0.9298
+  epoch 075/200  loss=0.1889  val_auc=0.9352
+  epoch 076/200  loss=0.1782  val_auc=0.9536
+  epoch 077/200  loss=0.0992  val_auc=0.9492
+  epoch 078/200  loss=0.1389  val_auc=0.9436
+  epoch 079/200  loss=0.1201  val_auc=0.9405
+  epoch 080/200  loss=0.1175  val_auc=0.9536
+  epoch 081/200  loss=0.1125  val_auc=0.9298
+  epoch 082/200  loss=0.1121  val_auc=0.9624
+  epoch 083/200  loss=0.1471  val_auc=0.9254
+  epoch 084/200  loss=0.1104  val_auc=0.9449
+  epoch 085/200  loss=0.1188  val_auc=0.9561
+  epoch 086/200  loss=0.1569  val_auc=0.9204
+  epoch 087/200  loss=0.1419  val_auc=0.9298
+  epoch 088/200  loss=0.1321  val_auc=0.9248
+  epoch 089/200  loss=0.1497  val_auc=0.8985
+  epoch 090/200  loss=0.1076  val_auc=0.9336
+  epoch 091/200  loss=0.1059  val_auc=0.9261
+  epoch 092/200  loss=0.0785  val_auc=0.9392
+  epoch 093/200  loss=0.0715  val_auc=0.9355
+  epoch 094/200  loss=0.1380  val_auc=0.9261
+  epoch 095/200  loss=0.1143  val_auc=0.9355
+  epoch 096/200  loss=0.1093  val_auc=0.9373
+  epoch 097/200  loss=0.0930  val_auc=0.9267
+  epoch 098/200  loss=0.0814  val_auc=0.9355
+  epoch 099/200  loss=0.0657  val_auc=0.9273
+  epoch 100/200  loss=0.0771  val_auc=0.9261
+  epoch 101/200  loss=0.1161  val_auc=0.9367
+  epoch 102/200  loss=0.0617  val_auc=0.9248
+  epoch 103/200  loss=0.0856  val_auc=0.9267
+  epoch 104/200  loss=0.0934  val_auc=0.9117
+  epoch 105/200  loss=0.0941  val_auc=0.9305
+  epoch 106/200  loss=0.1229  val_auc=0.9311
+  epoch 107/200  loss=0.1019  val_auc=0.9298
+  Early stop at epoch 107 (best AUC=0.9624)
+  [fold 3] AUC=0.9624  acc=0.9250  sens=0.9211  spec=0.9286  f1=0.9211  mcc=0.8496  time=31.3 min over 107 epochs
+
+============================================================
+FOLD 4/10
+============================================================
+  train: 727 nodules / 453 patients
+  val  : 80 nodules  / 53 patients  (malignant 38 / benign 42)
+  Preloading 727 patches to RAM... done (177.5 MB)
+  Preloading 80 patches to RAM... done (19.5 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.6022  val_auc=0.4680
+  epoch 002/200  loss=0.5055  val_auc=0.4380
+  epoch 003/200  loss=0.4777  val_auc=0.7757
+  epoch 004/200  loss=0.4311  val_auc=0.7776
+  epoch 005/200  loss=0.4377  val_auc=0.8772
+  epoch 006/200  loss=0.4920  val_auc=0.6936
+  epoch 007/200  loss=0.4358  val_auc=0.8076
+  epoch 008/200  loss=0.3739  val_auc=0.8164
+  epoch 009/200  loss=0.3904  val_auc=0.8258
+  epoch 010/200  loss=0.4067  val_auc=0.8446
+  epoch 011/200  loss=0.3777  val_auc=0.7888
+  epoch 012/200  loss=0.3973  val_auc=0.7951
+  epoch 013/200  loss=0.4012  val_auc=0.8960
+  epoch 014/200  loss=0.3287  val_auc=0.8910
+  epoch 015/200  loss=0.3700  val_auc=0.9160
+  epoch 016/200  loss=0.3520  val_auc=0.8947
+  epoch 017/200  loss=0.3302  val_auc=0.7726
+  epoch 018/200  loss=0.3413  val_auc=0.9342
+  epoch 019/200  loss=0.3573  val_auc=0.9048
+  epoch 020/200  loss=0.3828  val_auc=0.9267
+  epoch 021/200  loss=0.3174  val_auc=0.9173
+  epoch 022/200  loss=0.2995  val_auc=0.9198
+  epoch 023/200  loss=0.3334  val_auc=0.9417
+  epoch 024/200  loss=0.3535  val_auc=0.8910
+  epoch 025/200  loss=0.3041  val_auc=0.9066
+  epoch 026/200  loss=0.2862  val_auc=0.8922
+  epoch 027/200  loss=0.2880  val_auc=0.9367
+  epoch 028/200  loss=0.3585  val_auc=0.8997
+  epoch 029/200  loss=0.3450  val_auc=0.9273
+  epoch 030/200  loss=0.3322  val_auc=0.8985
+  epoch 031/200  loss=0.3141  val_auc=0.8477
+  epoch 032/200  loss=0.2656  val_auc=0.8997
+  epoch 033/200  loss=0.3264  val_auc=0.8885
+  epoch 034/200  loss=0.3159  val_auc=0.8878
+  epoch 035/200  loss=0.2628  val_auc=0.9035
+  epoch 036/200  loss=0.2253  val_auc=0.9273
+  epoch 037/200  loss=0.3049  val_auc=0.9348
+  epoch 038/200  loss=0.2262  val_auc=0.9198
+  epoch 039/200  loss=0.2285  val_auc=0.9424
+  epoch 040/200  loss=0.2790  val_auc=0.9242
+  epoch 041/200  loss=0.2630  val_auc=0.9373
+  epoch 042/200  loss=0.2411  val_auc=0.9292
+  epoch 043/200  loss=0.2154  val_auc=0.9624
+  epoch 044/200  loss=0.2395  val_auc=0.9192
+  epoch 045/200  loss=0.2284  val_auc=0.9342
+  epoch 046/200  loss=0.2140  val_auc=0.9198
+  epoch 047/200  loss=0.2265  val_auc=0.9424
+  epoch 048/200  loss=0.2297  val_auc=0.9505
+  epoch 049/200  loss=0.2487  val_auc=0.9173
+  epoch 050/200  loss=0.2620  val_auc=0.9298
+  epoch 051/200  loss=0.2344  val_auc=0.9430
+  epoch 052/200  loss=0.2134  val_auc=0.9160
+  epoch 053/200  loss=0.2323  val_auc=0.9286
+  epoch 054/200  loss=0.2644  val_auc=0.9706
+  epoch 055/200  loss=0.2064  val_auc=0.9687
+  epoch 056/200  loss=0.2258  val_auc=0.9380
+  epoch 057/200  loss=0.2322  val_auc=0.9342
+  epoch 058/200  loss=0.2636  val_auc=0.8922
+  epoch 059/200  loss=0.2454  val_auc=0.9398
+  epoch 060/200  loss=0.2345  val_auc=0.9505
+  epoch 061/200  loss=0.2164  val_auc=0.9593
+  epoch 062/200  loss=0.2348  val_auc=0.9436
+  epoch 063/200  loss=0.2094  val_auc=0.9392
+  epoch 064/200  loss=0.2335  val_auc=0.9185
+  epoch 065/200  loss=0.2534  val_auc=0.9348
+  epoch 066/200  loss=0.2271  val_auc=0.9417
+  epoch 067/200  loss=0.1940  val_auc=0.9649
+  epoch 068/200  loss=0.2029  val_auc=0.9555
+  epoch 069/200  loss=0.1942  val_auc=0.9568
+  epoch 070/200  loss=0.1746  val_auc=0.9298
+  epoch 071/200  loss=0.1778  val_auc=0.9317
+  epoch 072/200  loss=0.1698  val_auc=0.9643
+  epoch 073/200  loss=0.1559  val_auc=0.9505
+  epoch 074/200  loss=0.1579  val_auc=0.9461
+  epoch 075/200  loss=0.1389  val_auc=0.9229
+  epoch 076/200  loss=0.1790  val_auc=0.9637
+  epoch 077/200  loss=0.1504  val_auc=0.9486
+  epoch 078/200  loss=0.1504  val_auc=0.9292
+  epoch 079/200  loss=0.1755  val_auc=0.9204
+  Early stop at epoch 79 (best AUC=0.9706)
+  [fold 4] AUC=0.9643  acc=0.8625  sens=0.8684  spec=0.8571  f1=0.8571  mcc=0.7249  time=23.2 min over 79 epochs
+
+============================================================
+FOLD 5/10
+============================================================
+  train: 725 nodules / 456 patients
+  val  : 82 nodules  / 50 patients  (malignant 39 / benign 43)
+  Preloading 725 patches to RAM... done (177.0 MB)
+  Preloading 82 patches to RAM... done (20.0 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.5880  val_auc=0.6494
+  epoch 002/200  loss=0.5065  val_auc=0.7191
+  epoch 003/200  loss=0.4351  val_auc=0.8634
+  epoch 004/200  loss=0.4804  val_auc=0.6935
+  epoch 005/200  loss=0.4402  val_auc=0.9225
+  epoch 006/200  loss=0.3735  val_auc=0.9141
+  epoch 007/200  loss=0.3799  val_auc=0.9213
+  epoch 008/200  loss=0.3545  val_auc=0.6178
+  epoch 009/200  loss=0.3551  val_auc=0.8617
+  epoch 010/200  loss=0.3466  val_auc=0.9231
+  epoch 011/200  loss=0.3263  val_auc=0.9231
+  epoch 012/200  loss=0.3343  val_auc=0.7686
+  epoch 013/200  loss=0.2791  val_auc=0.9481
+  epoch 014/200  loss=0.2838  val_auc=0.8962
+  epoch 015/200  loss=0.3336  val_auc=0.9332
+  epoch 016/200  loss=0.2931  val_auc=0.9273
+  epoch 017/200  loss=0.2790  val_auc=0.8694
+  epoch 018/200  loss=0.2961  val_auc=0.9344
+  epoch 019/200  loss=0.3009  val_auc=0.9237
+  epoch 020/200  loss=0.2987  val_auc=0.8968
+  epoch 021/200  loss=0.2573  val_auc=0.9225
+  epoch 022/200  loss=0.2984  val_auc=0.9398
+  epoch 023/200  loss=0.2563  val_auc=0.9129
+  epoch 024/200  loss=0.2765  val_auc=0.9088
+  epoch 025/200  loss=0.3114  val_auc=0.9368
+  epoch 026/200  loss=0.2978  val_auc=0.9362
+  epoch 027/200  loss=0.2510  val_auc=0.8903
+  epoch 028/200  loss=0.2538  val_auc=0.9350
+  epoch 029/200  loss=0.2563  val_auc=0.8295
+  epoch 030/200  loss=0.2579  val_auc=0.9070
+  epoch 031/200  loss=0.2501  val_auc=0.9529
+  epoch 032/200  loss=0.2619  val_auc=0.9386
+  epoch 033/200  loss=0.2346  val_auc=0.9344
+  epoch 034/200  loss=0.2346  val_auc=0.9374
+  epoch 035/200  loss=0.2595  val_auc=0.9439
+  epoch 036/200  loss=0.2303  val_auc=0.9398
+  epoch 037/200  loss=0.1941  val_auc=0.9362
+  epoch 038/200  loss=0.1827  val_auc=0.9434
+  epoch 039/200  loss=0.1902  val_auc=0.9445
+  epoch 040/200  loss=0.1675  val_auc=0.9225
+  epoch 041/200  loss=0.1927  val_auc=0.9350
+  epoch 042/200  loss=0.1949  val_auc=0.9410
+  epoch 043/200  loss=0.1582  val_auc=0.9398
+  epoch 044/200  loss=0.1727  val_auc=0.9571
+  epoch 045/200  loss=0.1768  val_auc=0.9439
+  epoch 046/200  loss=0.1776  val_auc=0.9439
+  epoch 047/200  loss=0.1679  val_auc=0.9422
+  epoch 048/200  loss=0.1671  val_auc=0.9422
+  epoch 049/200  loss=0.2048  val_auc=0.9595
+  epoch 050/200  loss=0.1338  val_auc=0.9553
+  epoch 051/200  loss=0.1509  val_auc=0.9583
+  epoch 052/200  loss=0.1650  val_auc=0.9380
+  epoch 053/200  loss=0.1450  val_auc=0.9463
+  epoch 054/200  loss=0.1476  val_auc=0.9475
+  epoch 055/200  loss=0.1298  val_auc=0.9395
+  epoch 056/200  loss=0.1524  val_auc=0.9505
+  epoch 057/200  loss=0.1714  val_auc=0.9129
+  epoch 058/200  loss=0.1413  val_auc=0.9374
+  epoch 059/200  loss=0.1404  val_auc=0.9434
+  epoch 060/200  loss=0.1931  val_auc=0.9678
+  epoch 061/200  loss=0.1744  val_auc=0.9425
+  epoch 062/200  loss=0.1364  val_auc=0.9457
+  epoch 063/200  loss=0.1318  val_auc=0.9386
+  epoch 064/200  loss=0.1668  val_auc=0.9100
+  epoch 065/200  loss=0.1481  val_auc=0.9451
+  epoch 066/200  loss=0.1255  val_auc=0.9454
+  epoch 067/200  loss=0.1077  val_auc=0.9392
+  epoch 068/200  loss=0.0972  val_auc=0.9517
+  epoch 069/200  loss=0.1031  val_auc=0.9571
+  epoch 070/200  loss=0.0879  val_auc=0.9451
+  epoch 071/200  loss=0.0835  val_auc=0.9559
+  epoch 072/200  loss=0.0666  val_auc=0.9526
+  epoch 073/200  loss=0.0727  val_auc=0.9439
+  epoch 074/200  loss=0.0706  val_auc=0.9499
+  epoch 075/200  loss=0.1278  val_auc=0.9434
+  epoch 076/200  loss=0.0947  val_auc=0.9553
+  epoch 077/200  loss=0.0868  val_auc=0.9463
+  epoch 078/200  loss=0.0969  val_auc=0.9559
+  epoch 079/200  loss=0.0940  val_auc=0.9621
+  epoch 080/200  loss=0.0609  val_auc=0.9526
+  epoch 081/200  loss=0.0631  val_auc=0.9547
+  epoch 082/200  loss=0.0645  val_auc=0.9457
+  epoch 083/200  loss=0.0570  val_auc=0.9589
+  epoch 084/200  loss=0.0728  val_auc=0.9589
+  epoch 085/200  loss=0.1036  val_auc=0.9377
+  Early stop at epoch 85 (best AUC=0.9678)
+  [fold 5] AUC=0.9630  acc=0.8659  sens=0.7436  spec=0.9767  f1=0.8406  mcc=0.7469  time=24.8 min over 85 epochs
+
+============================================================
+FOLD 6/10
+============================================================
+  train: 727 nodules / 456 patients
+  val  : 80 nodules  / 50 patients  (malignant 38 / benign 42)
+  Preloading 727 patches to RAM... done (177.5 MB)
+  Preloading 80 patches to RAM... done (19.5 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.6670  val_auc=0.4599
+  epoch 002/200  loss=0.5325  val_auc=0.8929
+  epoch 003/200  loss=0.5053  val_auc=0.9298
+  epoch 004/200  loss=0.4727  val_auc=0.7525
+  epoch 005/200  loss=0.4380  val_auc=0.2287
+  epoch 006/200  loss=0.4437  val_auc=0.5288
+  epoch 007/200  loss=0.5144  val_auc=0.9179
+  epoch 008/200  loss=0.4271  val_auc=0.9204
+  epoch 009/200  loss=0.3951  val_auc=0.9680
+  epoch 010/200  loss=0.3617  val_auc=0.8904
+  epoch 011/200  loss=0.3806  val_auc=0.9586
+  epoch 012/200  loss=0.4007  val_auc=0.9612
+  epoch 013/200  loss=0.4677  val_auc=0.9518
+  epoch 014/200  loss=0.4126  val_auc=0.8296
+  epoch 015/200  loss=0.3750  val_auc=0.9543
+  epoch 016/200  loss=0.3837  val_auc=0.9185
+  epoch 017/200  loss=0.3690  val_auc=0.9875
+  epoch 018/200  loss=0.3102  val_auc=0.9806
+  epoch 019/200  loss=0.3745  val_auc=0.9424
+  epoch 020/200  loss=0.3191  val_auc=0.9655
+  epoch 021/200  loss=0.3769  val_auc=0.9699
+  epoch 022/200  loss=0.3548  val_auc=0.9699
+  epoch 023/200  loss=0.3231  val_auc=0.9774
+  epoch 024/200  loss=0.3106  val_auc=0.4956
+  epoch 025/200  loss=0.3806  val_auc=0.9893
+  epoch 026/200  loss=0.3461  val_auc=0.9756
+  epoch 027/200  loss=0.3515  val_auc=0.9724
+  epoch 028/200  loss=0.3366  val_auc=0.9699
+  epoch 029/200  loss=0.3124  val_auc=0.9492
+  epoch 030/200  loss=0.3018  val_auc=0.9605
+  epoch 031/200  loss=0.3364  val_auc=0.8102
+  epoch 032/200  loss=0.3151  val_auc=0.9467
+  epoch 033/200  loss=0.3246  val_auc=0.9305
+  epoch 034/200  loss=0.3597  val_auc=0.9762
+  epoch 035/200  loss=0.2676  val_auc=0.9806
+  epoch 036/200  loss=0.2682  val_auc=0.9768
+  epoch 037/200  loss=0.2642  val_auc=0.9680
+  epoch 038/200  loss=0.2387  val_auc=0.9405
+  epoch 039/200  loss=0.2632  val_auc=0.9912
+  epoch 040/200  loss=0.2710  val_auc=0.9731
+  epoch 041/200  loss=0.2070  val_auc=0.9912
+  epoch 042/200  loss=0.2690  val_auc=0.9680
+  epoch 043/200  loss=0.2639  val_auc=0.9781
+  epoch 044/200  loss=0.2340  val_auc=0.9793
+  epoch 045/200  loss=0.2222  val_auc=0.9129
+  epoch 046/200  loss=0.2325  val_auc=0.9856
+  epoch 047/200  loss=0.2472  val_auc=0.9812
+  epoch 048/200  loss=0.2264  val_auc=0.9793
+  epoch 049/200  loss=0.2343  val_auc=0.9825
+  epoch 050/200  loss=0.2331  val_auc=0.9906
+  epoch 051/200  loss=0.2149  val_auc=0.9856
+  epoch 052/200  loss=0.2545  val_auc=0.9837
+  epoch 053/200  loss=0.2486  val_auc=0.9818
+  epoch 054/200  loss=0.2650  val_auc=0.9699
+  epoch 055/200  loss=0.2288  val_auc=0.9825
+  epoch 056/200  loss=0.2491  val_auc=0.9737
+  epoch 057/200  loss=0.2408  val_auc=0.9336
+  epoch 058/200  loss=0.2015  val_auc=0.9743
+  epoch 059/200  loss=0.2151  val_auc=0.9718
+  epoch 060/200  loss=0.2447  val_auc=0.9881
+  epoch 061/200  loss=0.2464  val_auc=0.9718
+  epoch 062/200  loss=0.2050  val_auc=0.9693
+  epoch 063/200  loss=0.1852  val_auc=0.9712
+  epoch 064/200  loss=0.2038  val_auc=0.9850
+  Early stop at epoch 64 (best AUC=0.9912)
+  [fold 6] AUC=0.9925  acc=0.9125  sens=0.9474  spec=0.8810  f1=0.9114  mcc=0.8275  time=18.9 min over 64 epochs
+
+============================================================
+FOLD 7/10
+============================================================
+  train: 727 nodules / 458 patients
+  val  : 80 nodules  / 48 patients  (malignant 38 / benign 42)
+  Preloading 727 patches to RAM... done (177.5 MB)
+  Preloading 80 patches to RAM... done (19.5 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.6131  val_auc=0.6228
+  epoch 002/200  loss=0.5224  val_auc=0.5727
+  epoch 003/200  loss=0.4774  val_auc=0.7632
+  epoch 004/200  loss=0.4460  val_auc=0.7666
+  epoch 005/200  loss=0.4829  val_auc=0.7882
+  epoch 006/200  loss=0.4109  val_auc=0.6479
+  epoch 007/200  loss=0.3940  val_auc=0.8302
+  epoch 008/200  loss=0.3994  val_auc=0.8340
+  epoch 009/200  loss=0.3491  val_auc=0.8252
+  epoch 010/200  loss=0.3445  val_auc=0.8070
+  epoch 011/200  loss=0.3444  val_auc=0.8753
+  epoch 012/200  loss=0.3173  val_auc=0.8195
+  epoch 013/200  loss=0.3685  val_auc=0.8296
+  epoch 014/200  loss=0.3509  val_auc=0.8102
+  epoch 015/200  loss=0.3850  val_auc=0.8409
+  epoch 016/200  loss=0.3473  val_auc=0.8684
+  epoch 017/200  loss=0.4002  val_auc=0.8540
+  epoch 018/200  loss=0.3714  val_auc=0.8972
+  epoch 019/200  loss=0.3079  val_auc=0.8459
+  epoch 020/200  loss=0.3806  val_auc=0.8302
+  epoch 021/200  loss=0.3362  val_auc=0.8553
+  epoch 022/200  loss=0.3737  val_auc=0.9060
+  epoch 023/200  loss=0.3420  val_auc=0.8878
+  epoch 024/200  loss=0.3602  val_auc=0.9179
+  epoch 025/200  loss=0.3276  val_auc=0.8709
+  epoch 026/200  loss=0.2876  val_auc=0.9142
+  epoch 027/200  loss=0.3398  val_auc=0.9204
+  epoch 028/200  loss=0.3139  val_auc=0.9091
+  epoch 029/200  loss=0.2938  val_auc=0.9273
+  epoch 030/200  loss=0.2824  val_auc=0.8972
+  epoch 031/200  loss=0.2982  val_auc=0.7970
+  epoch 032/200  loss=0.3270  val_auc=0.8697
+  epoch 033/200  loss=0.3448  val_auc=0.9148
+  epoch 034/200  loss=0.3825  val_auc=0.9041
+  epoch 035/200  loss=0.3667  val_auc=0.9386
+  epoch 036/200  loss=0.2822  val_auc=0.9492
+  epoch 037/200  loss=0.2698  val_auc=0.9016
+  epoch 038/200  loss=0.2726  val_auc=0.9292
+  epoch 039/200  loss=0.2991  val_auc=0.9054
+  epoch 040/200  loss=0.2587  val_auc=0.9467
+  epoch 041/200  loss=0.2408  val_auc=0.9305
+  epoch 042/200  loss=0.2574  val_auc=0.9248
+  epoch 043/200  loss=0.2563  val_auc=0.8891
+  epoch 044/200  loss=0.2382  val_auc=0.9323
+  epoch 045/200  loss=0.2345  val_auc=0.8979
+  epoch 046/200  loss=0.2690  val_auc=0.9323
+  epoch 047/200  loss=0.2349  val_auc=0.9292
+  epoch 048/200  loss=0.2978  val_auc=0.8784
+  epoch 049/200  loss=0.2584  val_auc=0.9273
+  epoch 050/200  loss=0.2419  val_auc=0.9079
+  epoch 051/200  loss=0.2858  val_auc=0.9173
+  epoch 052/200  loss=0.2261  val_auc=0.9091
+  epoch 053/200  loss=0.2572  val_auc=0.9279
+  epoch 054/200  loss=0.2670  val_auc=0.9543
+  epoch 055/200  loss=0.2008  val_auc=0.9060
+  epoch 056/200  loss=0.2553  val_auc=0.9167
+  epoch 057/200  loss=0.2366  val_auc=0.9411
+  epoch 058/200  loss=0.1965  val_auc=0.9267
+  epoch 059/200  loss=0.1999  val_auc=0.9455
+  epoch 060/200  loss=0.2331  val_auc=0.9104
+  epoch 061/200  loss=0.2335  val_auc=0.9342
+  epoch 062/200  loss=0.1970  val_auc=0.9411
+  epoch 063/200  loss=0.2070  val_auc=0.9217
+  epoch 064/200  loss=0.1907  val_auc=0.9455
+  epoch 065/200  loss=0.2171  val_auc=0.9211
+  epoch 066/200  loss=0.2322  val_auc=0.9229
+  epoch 067/200  loss=0.1936  val_auc=0.9386
+  epoch 068/200  loss=0.1801  val_auc=0.9160
+  epoch 069/200  loss=0.1748  val_auc=0.9430
+  epoch 070/200  loss=0.1679  val_auc=0.9367
+  epoch 071/200  loss=0.1551  val_auc=0.9361
+  epoch 072/200  loss=0.1821  val_auc=0.9367
+  epoch 073/200  loss=0.2282  val_auc=0.9342
+  epoch 074/200  loss=0.1726  val_auc=0.9417
+  epoch 075/200  loss=0.1867  val_auc=0.9518
+  epoch 076/200  loss=0.1671  val_auc=0.9398
+  epoch 077/200  loss=0.1637  val_auc=0.9417
+  epoch 078/200  loss=0.1575  val_auc=0.9211
+  epoch 079/200  loss=0.1520  val_auc=0.9436
+  Early stop at epoch 79 (best AUC=0.9543)
+  [fold 7] AUC=0.9467  acc=0.8375  sens=0.7368  spec=0.9286  f1=0.8116  mcc=0.6821  time=23.2 min over 79 epochs
+
+============================================================
+FOLD 8/10
+============================================================
+  train: 727 nodules / 455 patients
+  val  : 80 nodules  / 51 patients  (malignant 38 / benign 42)
+  Preloading 727 patches to RAM... done (177.5 MB)
+  Preloading 80 patches to RAM... done (19.5 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.5968  val_auc=0.4323
+  epoch 002/200  loss=0.5149  val_auc=0.7701
+  epoch 003/200  loss=0.4688  val_auc=0.8039
+  epoch 004/200  loss=0.4803  val_auc=0.8910
+  epoch 005/200  loss=0.4131  val_auc=0.8665
+  epoch 006/200  loss=0.3832  val_auc=0.8628
+  epoch 007/200  loss=0.3982  val_auc=0.6385
+  epoch 008/200  loss=0.4017  val_auc=0.7600
+  epoch 009/200  loss=0.4579  val_auc=0.8728
+  epoch 010/200  loss=0.4075  val_auc=0.8302
+  epoch 011/200  loss=0.3516  val_auc=0.8315
+  epoch 012/200  loss=0.3939  val_auc=0.8947
+  epoch 013/200  loss=0.4158  val_auc=0.9129
+  epoch 014/200  loss=0.3402  val_auc=0.8543
+  epoch 015/200  loss=0.3578  val_auc=0.8872
+  epoch 016/200  loss=0.3470  val_auc=0.8678
+  epoch 017/200  loss=0.3549  val_auc=0.9004
+  epoch 018/200  loss=0.4139  val_auc=0.9160
+  epoch 019/200  loss=0.3652  val_auc=0.8540
+  epoch 020/200  loss=0.3502  val_auc=0.8722
+  epoch 021/200  loss=0.3263  val_auc=0.8697
+  epoch 022/200  loss=0.3360  val_auc=0.9085
+  epoch 023/200  loss=0.3426  val_auc=0.8697
+  epoch 024/200  loss=0.3499  val_auc=0.8333
+  epoch 025/200  loss=0.3295  val_auc=0.8603
+  epoch 026/200  loss=0.3766  val_auc=0.9098
+  epoch 027/200  loss=0.3286  val_auc=0.8991
+  epoch 028/200  loss=0.2800  val_auc=0.9173
+  epoch 029/200  loss=0.2433  val_auc=0.9117
+  epoch 030/200  loss=0.3180  val_auc=0.8659
+  epoch 031/200  loss=0.3548  val_auc=0.8640
+  epoch 032/200  loss=0.3240  val_auc=0.9148
+  epoch 033/200  loss=0.3088  val_auc=0.9104
+  epoch 034/200  loss=0.3207  val_auc=0.9154
+  epoch 035/200  loss=0.3007  val_auc=0.8784
+  epoch 036/200  loss=0.2983  val_auc=0.9023
+  epoch 037/200  loss=0.2347  val_auc=0.9066
+  epoch 038/200  loss=0.2459  val_auc=0.8628
+  epoch 039/200  loss=0.2555  val_auc=0.9135
+  epoch 040/200  loss=0.2907  val_auc=0.9079
+  epoch 041/200  loss=0.2434  val_auc=0.9305
+  epoch 042/200  loss=0.2190  val_auc=0.9123
+  epoch 043/200  loss=0.2605  val_auc=0.8853
+  epoch 044/200  loss=0.2339  val_auc=0.9305
+  epoch 045/200  loss=0.2033  val_auc=0.9229
+  epoch 046/200  loss=0.2292  val_auc=0.9267
+  epoch 047/200  loss=0.2276  val_auc=0.9411
+  epoch 048/200  loss=0.2291  val_auc=0.9185
+  epoch 049/200  loss=0.2673  val_auc=0.9361
+  epoch 050/200  loss=0.2075  val_auc=0.9173
+  epoch 051/200  loss=0.2373  val_auc=0.9117
+  epoch 052/200  loss=0.2385  val_auc=0.9192
+  epoch 053/200  loss=0.1965  val_auc=0.8954
+  epoch 054/200  loss=0.2012  val_auc=0.9185
+  epoch 055/200  loss=0.2144  val_auc=0.9073
+  epoch 056/200  loss=0.2141  val_auc=0.9104
+  epoch 057/200  loss=0.2473  val_auc=0.9223
+  epoch 058/200  loss=0.2056  val_auc=0.9010
+  epoch 059/200  loss=0.2120  val_auc=0.9066
+  epoch 060/200  loss=0.1853  val_auc=0.8941
+  epoch 061/200  loss=0.2258  val_auc=0.9211
+  epoch 062/200  loss=0.1854  val_auc=0.9148
+  epoch 063/200  loss=0.1703  val_auc=0.9079
+  epoch 064/200  loss=0.1482  val_auc=0.8847
+  epoch 065/200  loss=0.1701  val_auc=0.9330
+  epoch 066/200  loss=0.1551  val_auc=0.8866
+  epoch 067/200  loss=0.1449  val_auc=0.9016
+  epoch 068/200  loss=0.1369  val_auc=0.9066
+  epoch 069/200  loss=0.2550  val_auc=0.9129
+  epoch 070/200  loss=0.2099  val_auc=0.8866
+  epoch 071/200  loss=0.1487  val_auc=0.8929
+  epoch 072/200  loss=0.1448  val_auc=0.9091
+  Early stop at epoch 72 (best AUC=0.9411)
+  [fold 8] AUC=0.9436  acc=0.8375  sens=0.8158  spec=0.8571  f1=0.8267  mcc=0.6740  time=21.2 min over 72 epochs
+
+============================================================
+FOLD 9/10
+============================================================
+  train: 727 nodules / 456 patients
+  val  : 80 nodules  / 50 patients  (malignant 38 / benign 42)
+  Preloading 727 patches to RAM... done (177.5 MB)
+  Preloading 80 patches to RAM... done (19.5 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.6404  val_auc=0.3571
+  epoch 002/200  loss=0.5436  val_auc=0.5827
+  epoch 003/200  loss=0.4797  val_auc=0.9048
+  epoch 004/200  loss=0.4777  val_auc=0.9480
+  epoch 005/200  loss=0.4249  val_auc=0.9524
+  epoch 006/200  loss=0.4305  val_auc=0.8925
+  epoch 007/200  loss=0.3884  val_auc=0.9348
+  epoch 008/200  loss=0.3573  val_auc=0.9461
+  epoch 009/200  loss=0.3724  val_auc=0.8471
+  epoch 010/200  loss=0.3837  val_auc=0.9392
+  epoch 011/200  loss=0.3725  val_auc=0.9123
+  epoch 012/200  loss=0.3635  val_auc=0.8477
+  epoch 013/200  loss=0.3009  val_auc=0.9110
+  epoch 014/200  loss=0.3975  val_auc=0.9624
+  epoch 015/200  loss=0.3915  val_auc=0.9612
+  epoch 016/200  loss=0.3750  val_auc=0.9467
+  epoch 017/200  loss=0.3244  val_auc=0.9580
+  epoch 018/200  loss=0.2981  val_auc=0.9348
+  epoch 019/200  loss=0.2894  val_auc=0.8878
+  epoch 020/200  loss=0.3807  val_auc=0.7268
+  epoch 021/200  loss=0.2992  val_auc=0.9693
+  epoch 022/200  loss=0.2975  val_auc=0.9348
+  epoch 023/200  loss=0.3364  val_auc=0.8866
+  epoch 024/200  loss=0.3935  val_auc=0.9637
+  epoch 025/200  loss=0.2928  val_auc=0.9605
+  epoch 026/200  loss=0.3294  val_auc=0.9605
+  epoch 027/200  loss=0.3038  val_auc=0.9680
+  epoch 028/200  loss=0.3425  val_auc=0.9449
+  epoch 029/200  loss=0.3260  val_auc=0.9806
+  epoch 030/200  loss=0.3131  val_auc=0.9624
+  epoch 031/200  loss=0.2879  val_auc=0.9461
+  epoch 032/200  loss=0.3106  val_auc=0.8346
+  epoch 033/200  loss=0.3369  val_auc=0.9248
+  epoch 034/200  loss=0.3194  val_auc=0.9286
+  epoch 035/200  loss=0.2829  val_auc=0.9474
+  epoch 036/200  loss=0.2584  val_auc=0.9543
+  epoch 037/200  loss=0.2905  val_auc=0.9674
+  epoch 038/200  loss=0.2536  val_auc=0.9530
+  epoch 039/200  loss=0.2643  val_auc=0.9731
+  epoch 040/200  loss=0.2533  val_auc=0.9680
+  epoch 041/200  loss=0.2427  val_auc=0.9731
+  epoch 042/200  loss=0.2141  val_auc=0.9568
+  epoch 043/200  loss=0.2258  val_auc=0.9856
+  epoch 044/200  loss=0.2352  val_auc=0.9699
+  epoch 045/200  loss=0.2580  val_auc=0.9699
+  epoch 046/200  loss=0.2101  val_auc=0.9812
+  epoch 047/200  loss=0.1966  val_auc=0.9712
+  epoch 048/200  loss=0.2746  val_auc=0.9706
+  epoch 049/200  loss=0.2330  val_auc=0.9724
+  epoch 050/200  loss=0.2320  val_auc=0.9825
+  epoch 051/200  loss=0.2527  val_auc=0.9605
+  epoch 052/200  loss=0.2640  val_auc=0.9574
+  epoch 053/200  loss=0.2275  val_auc=0.9461
+  epoch 054/200  loss=0.2120  val_auc=0.9787
+  epoch 055/200  loss=0.2085  val_auc=0.9655
+  epoch 056/200  loss=0.2043  val_auc=0.9668
+  epoch 057/200  loss=0.2208  val_auc=0.9674
+  epoch 058/200  loss=0.2415  val_auc=0.9756
+  epoch 059/200  loss=0.2699  val_auc=0.9787
+  epoch 060/200  loss=0.2049  val_auc=0.9655
+  epoch 061/200  loss=0.1694  val_auc=0.9612
+  epoch 062/200  loss=0.1774  val_auc=0.9449
+  epoch 063/200  loss=0.2086  val_auc=0.9612
+  epoch 064/200  loss=0.1751  val_auc=0.9799
+  epoch 065/200  loss=0.2408  val_auc=0.9574
+  epoch 066/200  loss=0.1911  val_auc=0.9668
+  epoch 067/200  loss=0.1769  val_auc=0.9699
+  epoch 068/200  loss=0.1541  val_auc=0.9630
+  Early stop at epoch 68 (best AUC=0.9856)
+  [fold 9] AUC=0.9793  acc=0.9500  sens=0.9737  spec=0.9286  f1=0.9487  mcc=0.9011  time=20.0 min over 68 epochs
+
+============================================================
+FOLD 10/10
+============================================================
+  train: 726 nodules / 453 patients
+  val  : 81 nodules  / 53 patients  (malignant 39 / benign 42)
+  Preloading 726 patches to RAM... done (177.2 MB)
+  Preloading 81 patches to RAM... done (19.8 MB)
+[model] DenseNet121-3D (modified stem) | 11.22M parameters
+/home/baskar_19614/lung_cancer_vljepa/src/training/cross_validation.py:137: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(use_amp and amp_dtype == torch.float16))
+  epoch 001/200  loss=0.6053  val_auc=0.4438
+  epoch 002/200  loss=0.4946  val_auc=0.5519
+  epoch 003/200  loss=0.4160  val_auc=0.8303
+  epoch 004/200  loss=0.4277  val_auc=0.5726
+  epoch 005/200  loss=0.4417  val_auc=0.7442
+  epoch 006/200  loss=0.4278  val_auc=0.7094
+  epoch 007/200  loss=0.3747  val_auc=0.9127
+  epoch 008/200  loss=0.3743  val_auc=0.9176
+  epoch 009/200  loss=0.3588  val_auc=0.9115
+  epoch 010/200  loss=0.3449  val_auc=0.9084
+  epoch 011/200  loss=0.3587  val_auc=0.9194
+  epoch 012/200  loss=0.3375  val_auc=0.9420
+  epoch 013/200  loss=0.3366  val_auc=0.9359
+  epoch 014/200  loss=0.2888  val_auc=0.9151
+  epoch 015/200  loss=0.3424  val_auc=0.9237
+  epoch 016/200  loss=0.2970  val_auc=0.9548
+  epoch 017/200  loss=0.2980  val_auc=0.9512
+  epoch 018/200  loss=0.2733  val_auc=0.9451
+  epoch 019/200  loss=0.2629  val_auc=0.8364
+  epoch 020/200  loss=0.2906  val_auc=0.9084
+  epoch 021/200  loss=0.2824  val_auc=0.9274
+  epoch 022/200  loss=0.2791  val_auc=0.9603
+  epoch 023/200  loss=0.3032  val_auc=0.9402
+  epoch 024/200  loss=0.2420  val_auc=0.9365
+  epoch 025/200  loss=0.2454  val_auc=0.8712
+  epoch 026/200  loss=0.3119  val_auc=0.9267
+  epoch 027/200  loss=0.2374  val_auc=0.9353
+  epoch 028/200  loss=0.2793  val_auc=0.9621
+  epoch 029/200  loss=0.2795  val_auc=0.9371
+  epoch 030/200  loss=0.2598  val_auc=0.9383
+  epoch 031/200  loss=0.2322  val_auc=0.9567
+  epoch 032/200  loss=0.2296  val_auc=0.9615
+  epoch 033/200  loss=0.2295  val_auc=0.9548
+  epoch 034/200  loss=0.2541  val_auc=0.9493
+  epoch 035/200  loss=0.2513  val_auc=0.9585
+  epoch 036/200  loss=0.2358  val_auc=0.9475
+  epoch 037/200  loss=0.1981  val_auc=0.9518
+  epoch 038/200  loss=0.1892  val_auc=0.9689
+  epoch 039/200  loss=0.2091  val_auc=0.9652
+  epoch 040/200  loss=0.2080  val_auc=0.9725
+  epoch 041/200  loss=0.1773  val_auc=0.9670
+  epoch 042/200  loss=0.1935  val_auc=0.9365
+  epoch 043/200  loss=0.1970  val_auc=0.9322
+  epoch 044/200  loss=0.1839  val_auc=0.9512
+  epoch 045/200  loss=0.1984  val_auc=0.9585
+  epoch 046/200  loss=0.2181  val_auc=0.9591
+  epoch 047/200  loss=0.1742  val_auc=0.9408
+  epoch 048/200  loss=0.1709  val_auc=0.9505
+  epoch 049/200  loss=0.1764  val_auc=0.9683
+  epoch 050/200  loss=0.1990  val_auc=0.9530
+  epoch 051/200  loss=0.1854  val_auc=0.9420
+  epoch 052/200  loss=0.1731  val_auc=0.9548
+  epoch 053/200  loss=0.1547  val_auc=0.9457
+  epoch 054/200  loss=0.1684  val_auc=0.9628
+  epoch 055/200  loss=0.1933  val_auc=0.9518
+  epoch 056/200  loss=0.1859  val_auc=0.9609
+  epoch 057/200  loss=0.1564  val_auc=0.9426
+  epoch 058/200  loss=0.1660  val_auc=0.9768
+  epoch 059/200  loss=0.1925  val_auc=0.9512
+  epoch 060/200  loss=0.1852  val_auc=0.9658
+  epoch 061/200  loss=0.1712  val_auc=0.9420
+  epoch 062/200  loss=0.1782  val_auc=0.9609
+  epoch 063/200  loss=0.1527  val_auc=0.9762
+  epoch 064/200  loss=0.1779  val_auc=0.9530
+  epoch 065/200  loss=0.1756  val_auc=0.9487
+  epoch 066/200  loss=0.1265  val_auc=0.9548
+  epoch 067/200  loss=0.1324  val_auc=0.9683
+  epoch 068/200  loss=0.0965  val_auc=0.9536
+  epoch 069/200  loss=0.1317  val_auc=0.9689
+  epoch 070/200  loss=0.1167  val_auc=0.9536
+  epoch 071/200  loss=0.1291  val_auc=0.9609
+  epoch 072/200  loss=0.1125  val_auc=0.9548
+  epoch 073/200  loss=0.1094  val_auc=0.9512
+  epoch 074/200  loss=0.0889  val_auc=0.9518
+  epoch 075/200  loss=0.1015  val_auc=0.9426
+  epoch 076/200  loss=0.0863  val_auc=0.9188
+  epoch 077/200  loss=0.1023  val_auc=0.9530
+  epoch 078/200  loss=0.0982  val_auc=0.9756
+  epoch 079/200  loss=0.0816  val_auc=0.9536
+  epoch 080/200  loss=0.1103  val_auc=0.9536
+  epoch 081/200  loss=0.1066  val_auc=0.9658
+  epoch 082/200  loss=0.0992  val_auc=0.9475
+  epoch 083/200  loss=0.1099  val_auc=0.9560
+  Early stop at epoch 83 (best AUC=0.9768)
+  [fold 10] AUC=0.9695  acc=0.9012  sens=0.8462  spec=0.9524  f1=0.8919  mcc=0.8054  time=24.3 min over 83 epochs
+
+============================================================
+CROSS-VALIDATION SUMMARY
+============================================================
+  auc                0.9695 ± 0.0169  (SD, ddof=1)
+  accuracy           0.8971 ± 0.0433  (SD, ddof=1)
+  balanced_accuracy  0.8961 ± 0.0450  (SD, ddof=1)
+  sensitivity        0.8729 ± 0.0871  (SD, ddof=1)
+  specificity        0.9192 ± 0.0410  (SD, ddof=1)
+  precision          0.9095 ± 0.0431  (SD, ddof=1)
+  f1                 0.8883 ± 0.0508  (SD, ddof=1)
+  mcc                0.7971 ± 0.0851  (SD, ddof=1)
+  total training time: 4.00 h over 818 epochs (17.6 s/epoch) on NVIDIA RTX A4000
+
+Pooled out-of-fold (each nodule scored once, by the model of its held-out fold):
+  auc                0.9646
+  accuracy           0.8971
+  balanced_accuracy  0.8961
+  sensitivity        0.8727
+  specificity        0.9194
+  precision          0.9081
+  f1                 0.8901
+  mcc                0.7941
+============================================================
+
+Fold summary saved → /home/baskar_19614/lung_cancer_vljepa/checkpoints/densenet/cv_summary.csv
+OOF predictions saved → /home/baskar_19614/lung_cancer_vljepa/checkpoints/densenet/oof_predictions.csv

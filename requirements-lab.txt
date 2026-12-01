@@ -11,6 +11,7 @@
 # ── Core ML / DL ──────────────────────────────────────────────────────────────
 # torch, torchvision, torchaudio installed separately from CUDA wheel index (see above)
 monai==1.6.0              # version in the lab environment that produced the reported DenseNet runs (notebook 07)
+# einops not needed for the DenseNet-only rerun
 # That environment used torch 2.5.1+cu121 with monai 1.6.0, a pairing pip flags as
 # unsupported (monai 1.6.0 declares torch>=2.8; see the install log in notebook 05).
 # To reproduce it exactly: install torch 2.5.1 from the cu121 index, then

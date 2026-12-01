@@ -1,0 +1,6 @@
+metric,submitted (GroupKFold; SD ddof=0),revised (StratifiedGroupKFold; SD ddof=1)
+auc,0.9785 ± 0.0078,0.9695 ± 0.0169
+accuracy,0.9145 ± 0.0189,0.8971 ± 0.0433
+sensitivity,0.9057 ± 0.0516,0.8729 ± 0.0871
+specificity,0.9310 ± 0.0412,0.9192 ± 0.0410
+mcc,0.8269 ± 0.0375,0.7971 ± 0.0851

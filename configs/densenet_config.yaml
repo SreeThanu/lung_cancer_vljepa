@@ -7,6 +7,7 @@ data:
   patch_dir: processed/patches_40          # 40³ center-cropped patches
   patch_source_size: 40                    # actual voxel size in patches_40/
   labels_csv: processed/labels_v2.csv
+  folds_csv: processed/folds_v2_stratified.csv   # fixed folds from scripts/make_folds.py; never regenerated at run time
   input_shape: [1, 32, 32, 32]            # after random-crop (train) / center-crop (val)
 
 # ── DataLoader ─────────────────────────────────────────────────────────────────
@@ -30,7 +31,7 @@ model:
 # ── Training ───────────────────────────────────────────────────────────────────
 training:
   epochs: 200
-  early_stopping_patience: 40
+  early_stopping_patience: 25   # reviewer rerun (was 40 in the submitted run)
   loss: cross_entropy       # standard CE; no class weights needed at 52/48 balance
 
   optimizer: adam
@@ -45,16 +46,17 @@ training:
 
   amp: true
   amp_dtype: float16       # Ampere (RTX A4000) supports native bfloat16
-  channels_last_3d: true    # memory-format optimization for 3D conv on CUDA
+  channels_last_3d: false   # off: triggered CUDNN_STATUS_EXECUTION_FAILED with torch 2.14/cuDNN on the A4000 (layout only; same maths)
 
   save_dir: checkpoints/densenet   # relative to repo root; resolved at runtime
 
 # ── Cross validation ────────────────────────────────────────────────────────────
 cv_folds: 10
-ensemble_folds: true        # average predicted probabilities across all 10 fold models
+ensemble_folds: true        # (unused) pooled out-of-fold scoring: each nodule scored once by its held-out fold's model
 
 # ── Test-time augmentation ─────────────────────────────────────────────────────
 tta: true
+tta_during_training: false  # per-epoch validation without flips; final evaluation uses all 8 flips
 tta_transforms:             # 8 deterministic flips of the 3 spatial axes
   - identity
   - flip_x

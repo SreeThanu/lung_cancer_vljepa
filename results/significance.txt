@@ -1,0 +1,1 @@
+DenseNet accuracy 0.8971 vs majority-class 0.5229: one-sided binomial p = 2.03e-116

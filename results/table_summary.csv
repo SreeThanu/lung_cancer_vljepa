@@ -1,0 +1,9 @@
+model,metric,mean ± SD (folds),pooled OOF,95% CI (patient bootstrap)
+DenseNet-121 3D,ROC-AUC,0.9695 ± 0.0169,0.9646,"[0.9522, 0.9756]"
+DenseNet-121 3D,Accuracy,0.8971 ± 0.0433,0.8971,"[0.8755, 0.9182]"
+DenseNet-121 3D,Balanced accuracy,0.8961 ± 0.0450,0.8961,"[0.8745, 0.9171]"
+DenseNet-121 3D,Sensitivity,0.8729 ± 0.0871,0.8727,"[0.8381, 0.9072]"
+DenseNet-121 3D,Specificity,0.9192 ± 0.0410,0.9194,"[0.8919, 0.9456]"
+DenseNet-121 3D,MCC,0.7971 ± 0.0851,0.7941,"[0.7510, 0.8364]"
+DenseNet-121 3D,ROC-AUC DeLong 95% CI,,0.9646,"[0.9530, 0.9761] (nodule-level)"
+DenseNet-121 3D,Pooled confusion matrix,,"TP 336, TN 388, FP 34, FN 49",
